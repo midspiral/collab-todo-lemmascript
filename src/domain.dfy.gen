@@ -1486,6 +1486,11 @@ by method {
   return count;
 }
 
+lemma countPriorityTasks_ensures(m: Model)
+  ensures (countPriorityTasks(m) >= 0)
+{
+}
+
 function countLogbookTasks_fun_spec(m: Model): int
 
 function countLogbookTasks(m: Model): int
@@ -1508,6 +1513,11 @@ by method {
     i___idx := i___idx + 1;
   }
   return count;
+}
+
+lemma countLogbookTasks_ensures(m: Model)
+  ensures (countLogbookTasks(m) >= 0)
+{
 }
 
 function mergeVersions_fun_spec(base: map<string, int>, updates: map<string, int>): map<string, int>

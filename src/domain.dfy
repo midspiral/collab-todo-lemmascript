@@ -1519,6 +1519,11 @@ by method {
   return count;
 }
 
+lemma countPriorityTasks_ensures(m: Model)
+  ensures (countPriorityTasks(m) >= 0)
+{
+}
+
 function countLogbookTasks_fun_spec(m: Model): int
 {
   |set tid | tid in m.taskData && isLogbookTask(m.taskData[tid]) :: tid|
@@ -1550,6 +1555,11 @@ by method {
   assert forall tid :: tid in i___keys <==> tid in m.taskData;
   assert matched == set tid | tid in m.taskData && isLogbookTask(m.taskData[tid]) :: tid;
   return count;
+}
+
+lemma countLogbookTasks_ensures(m: Model)
+  ensures (countLogbookTasks(m) >= 0)
+{
 }
 
 function mergeVersions_fun_spec(base: map<string, int>, updates: map<string, int>): map<string, int>
